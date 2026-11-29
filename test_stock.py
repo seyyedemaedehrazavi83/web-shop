@@ -1,9 +1,14 @@
 # test_stock.py
-from shop import in_stock
+from shop import search_by_name
 
-stock = {"P001": 3 , "P002": 0}
+class DummyProduct:
+    def init(self, name, sku):
+        self.name = name
+        self.sku = sku
 
-assert in_stock(stock , "P001")
-assert not in_stock(stock , "P002")
+def test_find_case_insensitive():
+    products = [DummyProduct("Keyboard", "B2")]
+    assert [p.sku for p in search_by_name(products, "KEY")] == ["B2"]
 
-print("Stock test passed")
+from shop import low_stock
+assert low_stock({"P001": 3, "P002": 9}) == ["P001"]
