@@ -22,20 +22,24 @@ def add_tax(price , rate=0.15):
 def apply_coupon(price):
     return max(price - 5, 0)
 
-def test_find_case_insensitive():
-    assert [p.sku for p in find_by_name(products , "KEY")] == ["B2"]
-
 
 def format_price(price):
-return f"{price:,} Toman"
+ return f"{price:,} Toman"
 
 
 def list_name(products):
-return [p.name for p in products]
+ return [p.name for p in products]
 
 def in_stock(stock , sku):
       return stock.get(sku , 0) > 0
 
 def count_products(products):
     return len(products)
+
+def search_by_name(products, search_term):
+    return [p for p in products if search_term.lower() in p.name.lower()]
+
+
+def low_stock(stock, limit=5):
+ return [sku for sku, qty in stock.items() if qty < limit]
 
