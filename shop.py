@@ -16,6 +16,12 @@ def apply_discount(price , percen):
 
 
 
+def add_tax(price , rate=0.2):
+    return price * (1 + rate)
+
+def search_by_name(products , text):
+    return [p for p in products if text.lower() in p.name.lower()]
+
 def add_tax(price , rate=0.15):
     return price * (1 + rate)
 
@@ -39,3 +45,6 @@ def in_stock(stock , sku):
 def count_products(products):
     return len(products)
 
+
+def low_stock(stock, threshold=5):
+    return [sku for sku, qty in stock.items() if qty < limit]
