@@ -45,6 +45,10 @@ def in_stock(stock , sku):
 def count_products(products):
     return len(products)
 
+def total_value(products):
+    return sum(p.price for p in products)
+
+
 
 def low_stock(stock, threshold=5):
     return [sku for sku, qty in stock.items() if qty < limit]
