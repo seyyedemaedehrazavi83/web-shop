@@ -46,5 +46,5 @@ def count_products(products):
     return len(products)
 
 
-
-
+def low_stock(stock, threshold=5):
+    return [sku for sku, qty in stock.items() if qty < limit]
